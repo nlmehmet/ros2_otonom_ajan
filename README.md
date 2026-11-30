@@ -1,5 +1,9 @@
 # ROS 2 / CAD / UI agent experiments
 
+[![Offline notebook checks](https://github.com/nlmehmet/ros2_otonom_ajan/actions/workflows/notebook-structure.yml/badge.svg?branch=main)](https://github.com/nlmehmet/ros2_otonom_ajan/actions/workflows/notebook-structure.yml)
+
+[Verified development CI](https://github.com/nlmehmet/ros2_otonom_ajan/actions/runs/46383474421) · Current main status is shown by the badge.
+
 Educational Google Colab notebook demonstrating role-specific LLM prompts and
 a sequential handoff between CAD and ROS 2 roles. This repository is not a
 deployable autonomous robot, tested navigation stack, or verified CAD assembly.
@@ -14,6 +18,17 @@ deployable autonomous robot, tested navigation stack, or verified CAD assembly.
 - The notebook uses Colab Secrets (`GEMINI_API_KEY`). Never commit API keys.
   External model calls can incur costs. Review generated code before use;
   do not execute model output automatically.
+
+## Workflow concept
+
+```mermaid
+flowchart LR
+    A["User educational request"] --> B["Role-specific CAD text prompt"]
+    B --> C["ROS 2 text handoff"]
+    C --> D["Archived response for review"]
+```
+
+This is a text-only educational workflow diagram, not a screenshot or runtime demonstration.
 
 ## Offline check
 
